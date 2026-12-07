@@ -1,0 +1,520 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #07090F;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* =========================================
+   Enhanced Animated Cyber Background Effects
+   ========================================= */
+.cyber-bg-grid {
+  position: absolute;
+  inset: -90px;
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+  background-size: 46px 46px;
+  animation: cyberGridDrift 20s linear infinite;
+}
+
+@keyframes cyberGridDrift {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(46px, 46px, 0); }
+}
+
+.cyber-horizon-wrap {
+  position: absolute;
+  left: -15%;
+  right: -15%;
+  bottom: -40px;
+  height: 36vh;
+  overflow: hidden;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+}
+
+.cyber-horizon-grid {
+  width: 100%;
+  height: 220%;
+  background-image:
+    linear-gradient(rgba(255, 42, 133, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.16) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(460px) rotateX(64deg);
+  transform-origin: center top;
+  animation: cyberHorizonFlow 7s linear infinite;
+}
+
+@keyframes cyberHorizonFlow {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 48px; }
+}
+
+.cyber-hud-ring {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1px dashed rgba(0, 240, 255, 0.14);
+}
+
+.cyber-hud-ring-a {
+  width: 540px;
+  height: 540px;
+  top: -140px;
+  right: -140px;
+  border-color: rgba(0, 240, 255, 0.16);
+  box-shadow: inset 0 0 60px rgba(0, 240, 255, 0.04);
+  animation: cyberRingSpin 36s linear infinite;
+}
+
+.cyber-hud-ring-b {
+  width: 420px;
+  height: 420px;
+  bottom: 8%;
+  left: -130px;
+  border-color: rgba(255, 42, 133, 0.15);
+  box-shadow: inset 0 0 50px rgba(255, 42, 133, 0.04);
+  animation: cyberRingSpin 28s linear infinite reverse;
+}
+
+@keyframes cyberRingSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.cyber-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(85px);
+  opacity: 0.28;
+  will-change: transform;
+}
+
+.cyber-orb-cyan {
+  width: 440px;
+  height: 440px;
+  top: -80px;
+  left: -60px;
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.8), transparent 70%);
+  animation: cyberOrbFloatA 16s ease-in-out infinite alternate;
+}
+
+.cyber-orb-magenta {
+  width: 480px;
+  height: 480px;
+  bottom: -100px;
+  right: -80px;
+  background: radial-gradient(circle, rgba(255, 42, 133, 0.72), transparent 70%);
+  animation: cyberOrbFloatB 20s ease-in-out infinite alternate;
+}
+
+.cyber-orb-lime {
+  width: 320px;
+  height: 320px;
+  top: 42%;
+  left: 52%;
+  background: radial-gradient(circle, rgba(57, 255, 20, 0.45), transparent 70%);
+  animation: cyberOrbFloatC 14s ease-in-out infinite alternate;
+}
+
+.cyber-orb-amber {
+  width: 260px;
+  height: 260px;
+  top: 18%;
+  right: 18%;
+  background: radial-gradient(circle, rgba(255, 184, 0, 0.35), transparent 70%);
+  animation: cyberOrbFloatA 19s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes cyberOrbFloatA {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(130px, 85px, 0) scale(1.14); }
+  100% { transform: translate3d(45px, 165px, 0) scale(0.95); }
+}
+
+@keyframes cyberOrbFloatB {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-140px, -75px, 0) scale(1.16); }
+  100% { transform: translate3d(-55px, -155px, 0) scale(0.92); }
+}
+
+@keyframes cyberOrbFloatC {
+  0% { transform: translate3d(-50%, -50%, 0) scale(0.9); }
+  100% { transform: translate3d(-32%, -68%, 0) scale(1.22); }
+}
+
+.cyber-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.45), rgba(57, 255, 20, 0.3), transparent);
+  box-shadow: 0 0 22px rgba(0, 240, 255, 0.45);
+  opacity: 0.6;
+  animation: cyberScanlineMove 8s linear infinite;
+}
+
+.cyber-scanline-magenta {
+  background: linear-gradient(90deg, transparent, rgba(255, 42, 133, 0.42), rgba(255, 184, 0, 0.28), transparent);
+  box-shadow: 0 0 20px rgba(255, 42, 133, 0.35);
+  animation: cyberScanlineMove 12s linear infinite reverse;
+}
+
+@keyframes cyberScanlineMove {
+  0% { transform: translateY(-10vh); }
+  100% { transform: translateY(110vh); }
+}
+
+/* =========================================
+   Stronger Card, Button & Icon Motion Effects
+   ========================================= */
+@layer components {
+  .cyber-card {
+    @apply bg-cyber-panel/85 border border-cyber-cyan/25 rounded-lg backdrop-blur-md transition-all duration-300;
+    box-shadow: 0 0 24px rgba(0, 240, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .cyber-card:hover {
+    border-color: rgba(0, 240, 255, 0.45);
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.14), inset 0 1px 0 rgba(0, 240, 255, 0.12);
+  }
+
+  .cyber-input {
+    @apply w-full bg-cyber-elevated/95 border border-cyber-cyan/25 rounded-md px-3 py-2 text-sm text-cyber-text placeholder-cyber-muted focus:outline-none focus:border-cyber-cyan focus:ring-2 focus:ring-cyber-cyan/35 transition-all duration-200;
+  }
+
+  .cyber-btn-primary,
+  .cyber-btn-secondary,
+  .cyber-btn-magenta,
+  .cyber-btn-amber,
+  .cyber-nav-btn,
+  .cyber-tab,
+  .cyber-chip,
+  .cyber-icon-btn {
+    position: relative;
+    overflow: hidden;
+    transform: translateZ(0);
+    transition:
+      transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 250ms ease,
+      border-color 220ms ease,
+      background-color 220ms ease,
+      color 220ms ease,
+      filter 220ms ease;
+  }
+
+  .cyber-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md font-display font-bold tracking-wider uppercase text-sm bg-cyber-cyan text-cyber-void hover:bg-cyan-300 shadow-neon-cyan disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .cyber-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md font-display font-bold tracking-wider uppercase text-sm bg-cyber-elevated text-cyber-cyan border border-cyber-cyan/45 hover:border-cyber-cyan hover:bg-cyber-cyan/15 disabled:opacity-50;
+  }
+
+  .cyber-btn-magenta {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md font-display font-bold tracking-wider uppercase text-sm bg-cyber-magenta text-white hover:bg-pink-500 shadow-neon-magenta disabled:opacity-50;
+  }
+
+  .cyber-btn-amber {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md font-display font-bold tracking-wider uppercase text-sm bg-cyber-amber text-cyber-void hover:bg-amber-300 disabled:opacity-50;
+    box-shadow: 0 0 16px rgba(255, 184, 0, 0.4);
+  }
+
+  /* Shimmer light sweep on hover */
+  .cyber-btn-primary::before,
+  .cyber-btn-secondary::before,
+  .cyber-btn-magenta::before,
+  .cyber-btn-amber::before,
+  .cyber-tab::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -135%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(
+      115deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.45) 50%,
+      transparent 100%
+    );
+    transform: skewX(-22deg);
+    pointer-events: none;
+    transition: left 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cyber-btn-primary:hover::before,
+  .cyber-btn-secondary:hover::before,
+  .cyber-btn-magenta:hover::before,
+  .cyber-btn-amber:hover::before,
+  .cyber-tab:hover::before {
+    left: 150%;
+  }
+
+  /* Hover Lift + Multi-Layered Neon Aura */
+  .cyber-btn-primary:hover:not(:disabled) {
+    transform: translateY(-2.5px) scale(1.025);
+    box-shadow: 0 0 26px rgba(0, 240, 255, 0.78), 0 8px 22px rgba(0, 240, 255, 0.3);
+  }
+
+  .cyber-btn-secondary:hover:not(:disabled) {
+    transform: translateY(-2.5px) scale(1.02);
+    box-shadow: 0 0 22px rgba(0, 240, 255, 0.42), inset 0 0 12px rgba(0, 240, 255, 0.14);
+  }
+
+  .cyber-btn-magenta:hover:not(:disabled) {
+    transform: translateY(-2.5px) scale(1.025);
+    box-shadow: 0 0 26px rgba(255, 42, 133, 0.78), 0 8px 22px rgba(255, 42, 133, 0.32);
+  }
+
+  .cyber-btn-amber:hover:not(:disabled) {
+    transform: translateY(-2.5px) scale(1.025);
+    box-shadow: 0 0 26px rgba(255, 184, 0, 0.75), 0 8px 22px rgba(255, 184, 0, 0.3);
+  }
+
+  .cyber-nav-btn:hover,
+  .cyber-tab:hover,
+  .cyber-chip:hover,
+  .cyber-icon-btn:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 0 18px rgba(0, 240, 255, 0.3);
+  }
+
+  /* Click / Press Effect */
+  .cyber-btn-primary:active:not(:disabled),
+  .cyber-btn-secondary:active:not(:disabled),
+  .cyber-btn-magenta:active:not(:disabled),
+  .cyber-btn-amber:active:not(:disabled),
+  .cyber-nav-btn:active,
+  .cyber-tab:active,
+  .cyber-chip:active,
+  .cyber-icon-btn:active,
+  button:active:not(:disabled) {
+    transform: translateY(1.5px) scale(0.94) !important;
+    filter: brightness(1.18);
+  }
+}
+
+/* Global Click Ripple Wave */
+.cyber-ripple {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(0, 240, 255, 0.45) 45%,
+    rgba(255, 42, 133, 0.25) 75%,
+    transparent 90%
+  );
+  animation: cyberRippleBurst 560ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cyberRippleBurst {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3.2);
+    opacity: 0;
+  }
+}
+
+/* Button Icon Animations on Hover & Click */
+button svg {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), filter 220ms ease;
+}
+
+button:hover:not(:disabled) svg {
+  transform: scale(1.18);
+  filter: drop-shadow(0 0 5px currentColor);
+}
+
+button:active:not(:disabled) svg {
+  transform: scale(0.86) rotate(-6deg);
+}
+
+button:hover:not(:disabled) svg.icon-spin-hover {
+  transform: rotate(180deg) scale(1.2);
+}
+
+button:hover:not(:disabled) svg.icon-slide-hover {
+  transform: translateX(5px) scale(1.16);
+}
+
+button:hover:not(:disabled) svg.icon-slide-left-hover {
+  transform: translateX(-5px) scale(1.16);
+}
+
+button:hover:not(:disabled) svg.icon-send-hover {
+  transform: translate(4px, -4px) scale(1.18) rotate(-10deg);
+}
+
+button:hover:not(:disabled) svg.icon-wiggle-hover {
+  animation: cyberIconWiggle 480ms ease-in-out;
+}
+
+button:hover:not(:disabled) svg.icon-pop-hover {
+  transform: scale(1.28) rotate(-8deg);
+}
+
+button:hover:not(:disabled) svg.icon-pulse-hover {
+  animation: cyberIconPulse 650ms ease-in-out infinite alternate;
+}
+
+button:hover:not(:disabled) svg.icon-drive-hover {
+  animation: cyberTaxiHoverDrive 550ms ease-in-out infinite alternate;
+}
+
+button:hover:not(:disabled) svg.icon-brain-hover {
+  animation: cyberBrainGlow 750ms ease-in-out infinite alternate;
+}
+
+@keyframes cyberIconWiggle {
+  0%, 100% { transform: rotate(0deg) scale(1.14); }
+  25% { transform: rotate(-16deg) scale(1.22); }
+  75% { transform: rotate(16deg) scale(1.22); }
+}
+
+@keyframes cyberIconPulse {
+  0% { transform: scale(1.1); }
+  100% { transform: scale(1.3); filter: drop-shadow(0 0 8px currentColor); }
+}
+
+@keyframes cyberTaxiHoverDrive {
+  0% { transform: translateX(-2px) scale(1.14); }
+  100% { transform: translateX(4px) scale(1.22) rotate(-2deg); }
+}
+
+@keyframes cyberBrainGlow {
+  0% { transform: scale(1.1) rotate(-4deg); filter: drop-shadow(0 0 4px #00F0FF); }
+  100% { transform: scale(1.26) rotate(4deg); filter: drop-shadow(0 0 10px #FF2A85); }
+}
+
+/* =========================================
+   Taxi Route & Car Motion Animations
+   ========================================= */
+.taxi-road-track {
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 184, 0, 0.9) 0px,
+    rgba(255, 184, 0, 0.9) 24px,
+    transparent 24px,
+    transparent 46px
+  );
+  animation: taxiRoadFlow 0.85s linear infinite;
+}
+
+@keyframes taxiRoadFlow {
+  from { transform: translateX(0); }
+  to { transform: translateX(-46px); }
+}
+
+.taxi-car-cruising {
+  animation: taxiCarDrive 2.8s ease-in-out infinite;
+}
+
+@keyframes taxiCarDrive {
+  0%, 100% { transform: translateX(-6px) translateY(0); }
+  25% { transform: translateX(6px) translateY(-2px); }
+  50% { transform: translateX(14px) translateY(0); }
+  75% { transform: translateX(4px) translateY(-1.5px); }
+}
+
+.taxi-radar-sweep {
+  animation: taxiRadarSpin 2.4s linear infinite;
+}
+
+@keyframes taxiRadarSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Dark Cyber Leaflet overrides */
+.leaflet-container {
+  background: #07090F;
+  font-family: 'Inter', sans-serif;
+}
+
+.cyber-leaflet-pin {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+}
+
+.cyber-leaflet-pin:hover {
+  transform: scale(1.25) translateY(-3px);
+}
+
+.cyber-popup-btn:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.75);
+}
+
+.cyber-popup-btn:active {
+  transform: scale(0.95);
+}
+
+.leaflet-control-layers {
+  background: rgba(14, 19, 32, 0.92) !important;
+  color: #E6F1FF !important;
+  border: 1px solid rgba(0, 240, 255, 0.35) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.15) !important;
+}
+
+.leaflet-control-zoom a {
+  background: rgba(14, 19, 32, 0.92) !important;
+  color: #00F0FF !important;
+  border-color: rgba(0, 240, 255, 0.3) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: rgba(0, 240, 255, 0.18) !important;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #0E1320 !important;
+  color: #E6F1FF !important;
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.2) !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(7, 9, 15, 0.78) !important;
+  color: #7A88A8 !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #00F0FF !important;
+}
+
+/* Custom Neon Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07090F;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.6);
+}
